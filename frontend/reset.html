@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reset Password — Access Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen flex items-center justify-center bg-slate-900">
+  <main class="login-card glass rounded-2xl shadow-2xl p-6 w-full max-w-md">
+    <h1 class="text-xl font-extrabold text-center mb-2">Redefinir senha</h1>
+    <p class="text-white/80 text-sm text-center mb-4">
+      Defina uma nova senha para sua conta.
+    </p>
+
+    <form id="formReset" class="space-y-3">
+      <input id="newPass" type="password" class="w-full bg-slate-900/60 border border-white/20 rounded-xl px-3 py-3" placeholder="Nova senha" required/>
+      <input id="newPass2" type="password" class="w-full bg-slate-900/60 border border-white/20 rounded-xl px-3 py-3" placeholder="Confirmar senha" required/>
+      <button class="w-full bg-emerald-600 hover:bg-emerald-500 rounded-xl py-3 font-semibold">Salvar nova senha</button>
+    </form>
+
+    <p id="msg" class="text-center text-sm mt-3"></p>
+
+    <div class="mt-4 text-center">
+      <a href="login.html" class="text-slate-300 underline">Ir para login</a>
+    </div>
+  </main>
+
+  <script>
+    function getToken(){
+      const p = new URLSearchParams(location.search);
+      return p.get('token') || '';
+    }
+
+    formReset.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      msg.textContent = '';
+      const token = getToken();
+      if (!token){ msg.textContent = 'Token ausente.'; msg.className='text-center text-sm text-rose-300 mt-3'; return; }
+      if (newPass.value.length < 8){ msg.textContent = 'A senha deve ter pelo menos 8 caracteres.'; msg.className='text-center text-sm text-rose-300 mt-3'; return; }
+      if (newPass.value !== newPass2.value){ msg.textContent = 'As senhas não conferem.'; msg.className='text-center text-sm text-rose-300 mt-3'; return; }
+
+      try{
+        const r = await fetch('/api/auth/reset', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ token, password: newPass.value })
+        });
+        if (!r.ok) throw new Error((await r.json()).error || 'Falha ao redefinir senha.');
+        msg.textContent = 'Senha redefinida com sucesso. Faça login novamente.'; msg.className='text-center text-sm text-emerald-300 mt-3';
+        formReset.reset();
+      }catch(err){
+        msg.textContent = err.message; msg.className='text-center text-sm text-rose-300 mt-3';
+      }
+    });
+  </script>
+</body>
+</html>

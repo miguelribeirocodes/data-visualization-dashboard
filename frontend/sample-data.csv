@@ -1,0 +1,80 @@
+DataHora,Nome,Area,Dispositivo,Autorizacao,Empresa
+01/02/2025 08:15:00,JOHN DOE,ENTRANCE,Main Gate,Access Granted,ACME Corporation
+01/02/2025 08:17:00,JANE SMITH,ENTRANCE,Main Gate,Access Granted,Tech Solutions Inc
+01/02/2025 08:20:00,BOB JOHNSON,ENTRANCE,Side Door,Access Granted,Global Services Ltd
+01/02/2025 08:22:00,ALICE BROWN,EXIT,Main Gate,Access Granted,ACME Corporation
+01/02/2025 08:25:00,CHARLIE WILSON,ENTRANCE,Main Gate,Access Denied,External Visitor
+01/02/2025 08:30:00,DIANA MARTINEZ,ENTRANCE,Side Door,Access Granted,Tech Solutions Inc
+01/02/2025 09:00:00,FRANK ANDERSON,ENTRANCE,Main Gate,Access Granted,ACME Corporation
+01/02/2025 09:05:00,GRACE LEE,EXIT,Side Door,Access Granted,Global Services Ltd
+01/02/2025 09:10:00,HENRY TAYLOR,ENTRANCE,Main Gate,Access Granted,Tech Solutions Inc
+01/02/2025 09:15:00,IVY THOMAS,ENTRANCE,Main Gate,Access Granted,ACME Corporation
+01/02/2025 09:20:00,JACK MARTINEZ,PARKING,Parking Gate 1,Access Granted,Global Services Ltd
+01/02/2025 09:25:00,KATE ANDERSON,ENTRANCE,Main Gate,Access Granted,Tech Solutions Inc
+01/02/2025 09:30:00,LIAM CLARK,EXIT,Main Gate,Access Granted,ACME Corporation
+01/02/2025 09:35:00,MINA LEWIS,ENTRANCE,Side Door,Access Granted,Tech Solutions Inc
+01/02/2025 09:40:00,NOAH WALKER,ENTRANCE,Main Gate,Access Granted,Global Services Ltd
+01/02/2025 10:00:00,OLIVIA HALL,ENTRANCE,Main Gate,Access Granted,ACME Corporation
+01/02/2025 10:05:00,PETER ALLEN,EXIT,Parking Gate 1,Access Granted,Tech Solutions Inc
+01/02/2025 10:10:00,QUINN YOUNG,ENTRANCE,Side Door,Access Granted,Global Services Ltd
+01/02/2025 10:15:00,RACHEL KING,ENTRANCE,Main Gate,Access Granted,ACME Corporation
+01/02/2025 10:20:00,STEVE WRIGHT,PARKING,Parking Gate 2,Access Granted,Tech Solutions Inc
+01/02/2025 10:25:00,TINA LOPEZ,ENTRANCE,Main Gate,Access Denied,Unauthorized Person
+01/02/2025 10:30:00,UMA HILL,ENTRANCE,Side Door,Access Granted,Global Services Ltd
+01/02/2025 10:35:00,VICTOR SCOTT,EXIT,Main Gate,Access Granted,ACME Corporation
+01/02/2025 10:40:00,WENDY GREEN,ENTRANCE,Main Gate,Access Granted,Tech Solutions Inc
+01/02/2025 11:00:00,XAVIER ADAMS,ENTRANCE,Main Gate,Access Granted,Global Services Ltd
+01/02/2025 11:05:00,YARA NELSON,PARKING,Parking Gate 1,Access Granted,ACME Corporation
+01/02/2025 11:10:00,ZACK CARTER,ENTRANCE,Side Door,Access Granted,Tech Solutions Inc
+01/02/2025 11:15:00,AMBER MITCHELL,EXIT,Main Gate,Access Granted,Global Services Ltd
+01/02/2025 11:20:00,BLAKE PEREZ,ENTRANCE,Main Gate,Access Granted,ACME Corporation
+01/02/2025 11:25:00,CLARA ROBERTS,ENTRANCE,Main Gate,Access Granted,Tech Solutions Inc
+01/02/2025 11:30:00,DEREK PHILLIPS,PARKING,Parking Gate 2,Access Granted,Global Services Ltd
+01/02/2025 11:35:00,EMMA CAMPBELL,ENTRANCE,Side Door,Access Granted,ACME Corporation
+01/02/2025 11:40:00,FELIX PARKER,EXIT,Main Gate,Access Granted,Tech Solutions Inc
+01/02/2025 12:00:00,GINA EVANS,ENTRANCE,Main Gate,Access Granted,Global Services Ltd
+01/02/2025 12:05:00,HUGO EDWARDS,ENTRANCE,Main Gate,Access Granted,ACME Corporation
+01/02/2025 12:10:00,IRIS COLLINS,PARKING,Parking Gate 1,Access Granted,Tech Solutions Inc
+01/02/2025 12:15:00,JOEL STEWART,ENTRANCE,Side Door,Access Denied,Expired Badge
+01/02/2025 12:20:00,KAREN SANCHEZ,EXIT,Main Gate,Access Granted,Global Services Ltd
+01/02/2025 12:25:00,LUKE MORRIS,ENTRANCE,Main Gate,Access Granted,ACME Corporation
+01/02/2025 12:30:00,MOLLY ROGERS,ENTRANCE,Main Gate,Access Granted,Tech Solutions Inc
+01/02/2025 12:35:00,NATHAN REED,PARKING,Parking Gate 2,Access Granted,Global Services Ltd
+01/02/2025 12:40:00,OLIVIA COOK,ENTRANCE,Main Gate,Access Granted,ACME Corporation
+01/02/2025 13:00:00,PETER MORGAN,EXIT,Side Door,Access Granted,Tech Solutions Inc
+01/02/2025 13:05:00,QUINN BELL,ENTRANCE,Main Gate,Access Granted,Global Services Ltd
+01/02/2025 13:10:00,RACHEL MURPHY,ENTRANCE,Main Gate,Access Granted,ACME Corporation
+01/02/2025 13:15:00,STEVE BAILEY,PARKING,Parking Gate 1,Access Granted,Tech Solutions Inc
+01/02/2025 13:20:00,TINA RIVERA,ENTRANCE,Main Gate,Access Granted,Global Services Ltd
+01/02/2025 13:25:00,UMA COOPER,EXIT,Main Gate,Access Granted,ACME Corporation
+01/02/2025 13:30:00,VICTOR RICHARDSON,ENTRANCE,Side Door,Access Granted,Tech Solutions Inc
+01/02/2025 13:35:00,WENDY COX,ENTRANCE,Main Gate,Access Denied,Badge Malfunction
+01/02/2025 13:40:00,XAVIER HOWARD,PARKING,Parking Gate 2,Access Granted,Global Services Ltd
+01/02/2025 14:00:00,YARA WARD,ENTRANCE,Main Gate,Access Granted,ACME Corporation
+01/02/2025 14:05:00,ZACK TORRES,ENTRANCE,Main Gate,Access Granted,Tech Solutions Inc
+01/02/2025 14:10:00,AMBER PETERSON,EXIT,Side Door,Access Granted,Global Services Ltd
+01/02/2025 14:15:00,BLAKE GRAY,ENTRANCE,Main Gate,Access Granted,ACME Corporation
+01/02/2025 14:20:00,CLARA RAMIREZ,PARKING,Parking Gate 1,Access Granted,Tech Solutions Inc
+01/02/2025 14:25:00,DEREK JAMES,ENTRANCE,Main Gate,Access Granted,Global Services Ltd
+01/02/2025 14:30:00,EMMA WATSON,ENTRANCE,Main Gate,Access Granted,ACME Corporation
+01/02/2025 14:35:00,FELIX BROOKS,EXIT,Main Gate,Access Granted,Tech Solutions Inc
+01/02/2025 14:40:00,GINA KELLY,ENTRANCE,Main Gate,Access Granted,Global Services Ltd
+01/02/2025 15:00:00,HUGO SANDERS,PARKING,Parking Gate 2,Access Granted,ACME Corporation
+01/02/2025 15:05:00,IRIS BENNETT,ENTRANCE,Main Gate,Access Granted,Tech Solutions Inc
+01/02/2025 15:10:00,JOEL WOOD,ENTRANCE,Side Door,Access Granted,Global Services Ltd
+01/02/2025 15:15:00,KAREN BARNES,EXIT,Main Gate,Access Granted,ACME Corporation
+01/02/2025 15:20:00,LUKE ROSS,ENTRANCE,Main Gate,Access Denied,Invalid Credentials
+01/02/2025 15:25:00,MOLLY HENDERSON,PARKING,Parking Gate 1,Access Granted,Tech Solutions Inc
+01/02/2025 15:30:00,NATHAN COLEMAN,ENTRANCE,Main Gate,Access Granted,Global Services Ltd
+01/02/2025 15:35:00,OLIVIA JENKINS,ENTRANCE,Main Gate,Access Granted,ACME Corporation
+01/02/2025 15:40:00,PETER PERRY,EXIT,Side Door,Access Granted,Tech Solutions Inc
+01/02/2025 16:00:00,QUINN POWELL,ENTRANCE,Main Gate,Access Granted,Global Services Ltd
+01/02/2025 16:05:00,RACHEL LONG,PARKING,Parking Gate 2,Access Granted,ACME Corporation
+01/02/2025 16:10:00,STEVE PATTERSON,ENTRANCE,Main Gate,Access Granted,Tech Solutions Inc
+01/02/2025 16:15:00,TINA HUGHES,ENTRANCE,Main Gate,Access Granted,Global Services Ltd
+01/02/2025 16:20:00,UMA FLORES,EXIT,Main Gate,Access Granted,ACME Corporation
+01/02/2025 16:25:00,VICTOR WASHINGTON,ENTRANCE,Main Gate,Access Granted,Tech Solutions Inc
+01/02/2025 16:30:00,WENDY BUTLER,ENTRANCE,Side Door,Access Granted,Global Services Ltd
+01/02/2025 16:35:00,XAVIER SIMMONS,PARKING,Parking Gate 1,Access Denied,Maintenance Access
+01/02/2025 16:40:00,YARA BRYANT,ENTRANCE,Main Gate,Access Granted,ACME Corporation
+01/02/2025 17:00:00,ZACK ALEXANDER,EXIT,Main Gate,Access Granted,Tech Solutions Inc

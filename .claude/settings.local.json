@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(powershell \"New-Item -ItemType Directory -Path ''backend/src'', ''backend/data'', ''frontend/assets'', ''scripts'', ''docs/old'' -Force | Select-Object FullName\")",
+      "Bash(powershell \"Copy-Item -Path ''server.js'', ''db.js'' -Destination ''backend/src/'' && Get-ChildItem backend/src/ | Select-Object Name\")",
+      "Bash(powershell \"Copy-Item -Path ''server.js'', ''db.js'' -Destination ''backend/src/''\")",
+      "Bash(powershell \"Copy-Item -Path ''package.json'' -Destination ''backend/''\")",
+      "Bash(powershell \"Copy-Item -Path ''index.html'', ''login.html'', ''admin.html'', ''forgot.html'', ''reset.html'', ''auth.js'', ''app.js'', ''styles.css'' -Destination ''frontend/''\")",
+      "Bash(powershell \"ls frontend/ | select Name\")",
+      "Bash(powershell \"ls backend/ | select Name && echo '''' && ls backend/src/ | select Name\")",
+      "Bash(npm install)",
+      "Bash(timeout 5 npm start:*)",
+      "Bash(curl:*)",
+      "Bash(python -m json.tool:*)",
+      "Bash(pkill:*)",
+      "Bash(git init:*)",
+      "Bash(git config:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nInitial commit: Access Control Dashboard\n\nThis is a full-stack web application for managing and visualizing access control data.\nThe project includes:\n\n- Express backend with SQLite/PostgreSQL support\n- JWT-based authentication with role-based access control\n- User management and password reset functionality\n- Frontend with DataTables for data visualization\n- CSV import and Excel/CSV export capabilities\n- Windows Service integration scripts\n- Comprehensive README with installation and deployment guides\n- Sample data for demonstration purposes\n\nAll client-specific references have been removed and the project is \nconfigured to use generic, fictional data for portfolio purposes.\n\nCo-Authored-By: Claude Haiku 4.5 <noreply@anthropic.com>\nEOF\n\\)\")"
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+:root {
+  --brand:#00a9e0;
+  --bg:#0e2334;
+  --panel:#0f2d46;
+  --panel2:#114263;
+  --text:#eaf6ff;
+}
+
+body{
+  background:linear-gradient(180deg,#0d1c2a 0%, var(--bg) 100%);
+  color:var(--text);
+}
+
+.brand{ color:var(--brand); }
+.nowrap{ white-space: nowrap; }
+.title-shadow{ text-shadow:0 1px 0 #00121b,0 3px 12px rgba(0,0,0,.35); }
+.glass{
+  background:linear-gradient(180deg, rgba(17,66,99,.9), rgba(17,66,99,.75));
+  backdrop-filter: blur(6px);
+}
+
+/* Login */
+.login-card { background: linear-gradient(180deg, rgba(17,66,99,.92), rgba(17,66,99,.78)); }
+
+/* Header */
+.title-stretch{ line-height: 1.28; letter-spacing: 0.01em; }
+.header-grid{
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  min-height: 140px;
+}
+
+/* Inputs */
+.date-input{ line-height: 2.4rem; }
+
+/* DataTables */
+table.dataTable thead th{ background:rgba(255,255,255,.06); }
+table.dataTable.no-footer{ border-bottom:1px solid rgba(255,255,255,.12); }
+.dataTables_wrapper .dataTables_filter input{
+  background:rgba(30,41,59,.6); color:#fff; border:1px solid rgba(255,255,255,.2);
+  border-radius:.5rem;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button{
+  color:#fff !important; border:1px solid rgba(255,255,255,.15);
+  background:transparent; border-radius:.6rem; padding:.25rem .6rem; margin:0 .1rem;
+}
+
+/* Logos */
+.logo-novo-white{ filter: invert(1) brightness(2) contrast(1.1) saturate(0); }
+
+/* Overlays */
+.loading{
+  display:flex; align-items:center; justify-content:center;
+  height: 160px; color:#eaf6ff; opacity:.9;
+}
+.overlay{
+  position: relative;
+  display:flex; align-items:center; justify-content:center;
+  height: 64px; margin-bottom: 10px;
+  color:#eaf6ff; opacity:.95;
+  background: rgba(17,66,99,.35);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: .75rem;
+}
+.spinner{
+  width:18px; height:18px; border-radius:9999px;
+  border:3px solid rgba(255,255,255,.25);
+  border-top-color:#00a9e0; animation:spin 1s linear infinite;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+.hidden{ display:none !important; }
+
+/* Botões pequenos dos filtros */
+.btn-mini{
+  background:#2563eb; color:#fff; border:none; border-radius:.5rem;
+  padding:.25rem .5rem; font-size:.75rem;
+}
+.btn-mini:hover{ background:#1d4ed8; }
+.btn-mini-alt{
+  background:#475569; color:#fff; border:none; border-radius:.5rem;
+  padding:.25rem .5rem; font-size:.75rem;
+}
+.btn-mini-alt:hover{ background:#334155; }
+
+/* Flatpickr: botão OK em preto (contraste) */
+.flatpickr-confirm {
+  background:#000 !important;
+  color:#fff !important;
+  border:1px solid rgba(255,255,255,.2) !important;
+  border-radius: .5rem !important;
+  padding:.4rem 1rem !important;
+}
+.flatpickr-confirm:hover,
+.flatpickr-confirm:focus { background:#111 !important; }

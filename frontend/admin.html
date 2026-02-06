@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin — Access Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen bg-slate-900 text-white">
+  <div class="max-w-5xl mx-auto p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl font-extrabold">Admin — User Management</h1>
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="btn-mini-alt px-3 py-2">Back</a>
+        <button id="btnLogout" class="bg-rose-600 hover:bg-rose-500 rounded-xl px-3 py-2 text-sm">Logout</button>
+      </div>
+    </div>
+
+    <!-- Criar novo usuário -->
+    <section class="glass rounded-2xl p-4 mb-6">
+      <h2 class="font-semibold mb-3">Create User</h2>
+      <form id="formCreate" class="grid md:grid-cols-4 gap-3">
+        <input id="cUser"  class="bg-slate-900/60 border border-white/20 rounded-xl px-3 py-2" placeholder="Username" required />
+        <input id="cEmail" class="bg-slate-900/60 border border-white/20 rounded-xl px-3 py-2" placeholder="Email (optional)" />
+        <!-- Masked Password -->
+        <input id="cPass"  type="password" autocomplete="new-password" class="bg-slate-900/60 border border-white/20 rounded-xl px-3 py-2" placeholder="Password" required />
+        <select id="cRole" class="bg-slate-900/60 border border-white/20 rounded-xl px-3 py-2">
+          <option value="user">user</option>
+          <option value="admin">admin</option>
+        </select>
+        <button class="md:col-span-4 bg-emerald-600 hover:bg-emerald-500 rounded-xl py-2">Create</button>
+      </form>
+      <p id="msgCreate" class="text-sm mt-2"></p>
+    </section>
+
+    <!-- Alterar admin -->
+    <section class="glass rounded-2xl p-4 mb-6">
+      <h2 class="font-semibold mb-3">Update Admin</h2>
+      <form id="formAdmin" class="grid md:grid-cols-4 gap-3">
+        <input id="aUser"  class="bg-slate-900/60 border border-white/20 rounded-xl px-3 py-2" placeholder="New admin username" />
+        <input id="aEmail" class="bg-slate-900/60 border border-white/20 rounded-xl px-3 py-2" placeholder="Admin email" />
+        <!-- New Admin Password Masked -->
+        <input id="aPass"  type="password" autocomplete="new-password" class="bg-slate-900/60 border border-white/20 rounded-xl px-3 py-2" placeholder="New admin password" />
+        <button class="md:col-span-4 bg-sky-600 hover:bg-sky-500 rounded-xl py-2">Save Changes</button>
+      </form>
+      <p class="text-xs text-white/70 mt-1">Leave blank what you don't want to change.</p>
+      <p id="msgAdmin" class="text-sm mt-2"></p>
+    </section>
+
+    <!-- Lista -->
+    <section class="glass rounded-2xl p-4">
+      <h2 class="font-semibold mb-3">Users</h2>
+      <table class="w-full text-sm">
+        <thead><tr class="text-left opacity-80">
+          <th class="py-1">ID</th><th>Username</th><th>Email</th><th>Role</th><th>Actions</th>
+        </tr></thead>
+        <tbody id="usersBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    // Requires login
+    if(!ClientAuth.requireAuthOrRedirect()) throw '';
+
+    // Check if admin
+    (async ()=>{
+      const u = await ClientAuth.me();
+      if(!u || u.role !== 'admin'){
+        alert('Access restricted to administrators');
+        location.href='index.html';
+      }
+    })();
+
+    document.getElementById('btnLogout').onclick = () => { ClientAuth.logout(); location.href='login.html'; };
+
+    async function api(path, opts = {}) {
+      const r = await fetch(path, {
+        ...opts,
+        headers: { 'Content-Type':'application/json', ...ClientAuth.authHeader(), ...(opts.headers||{}) }
+      });
+      if(!r.ok) throw new Error((await r.json()).error || 'API error');
+      return r.json();
+    }
+
+    async function loadUsers(){
+      const { users } = await api('/api/users');
+      const tb = document.getElementById('usersBody');
+      tb.innerHTML = '';
+      users.forEach(u=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-1">${u.id}</td>
+          <td>${u.username}</td>
+          <td>${u.email ?? ''}</td>
+          <td>${u.role}</td>
+          <td class="space-x-2">
+            <button class="btn-mini" data-edit="${u.id}">Editar</button>
+            <button class="btn-mini-alt" data-del="${u.id}">Excluir</button>
+          </td>`;
+        tb.appendChild(tr);
+      });
+    }
+
+    // Criar
+    formCreate.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      msgCreate.textContent = '';
+      try{
+        await api('/api/users',{ method:'POST', body:JSON.stringify({
+          username:cUser.value.trim(), email:cEmail.value.trim()||null, password:cPass.value, role:cRole.value
+        })});
+        msgCreate.textContent = 'Usuário criado com sucesso.'; msgCreate.className='text-emerald-300 text-sm mt-2';
+        formCreate.reset(); loadUsers();
+      }catch(err){ msgCreate.textContent = err.message; msgCreate.className='text-rose-300 text-sm mt-2'; }
+    });
+
+    // Alterar admin (pega o primeiro admin)
+    formAdmin.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      msgAdmin.textContent = '';
+      try{
+        const { users } = await api('/api/users');
+        const admin = users.find(u=>u.role==='admin'); if(!admin) throw new Error('Admin não encontrado');
+        const body = {};
+        if(aUser.value.trim())  body.username = aUser.value.trim();
+        if(aEmail.value.trim()) body.email    = aEmail.value.trim();
+        if(aPass.value)         body.password = aPass.value;
+        await api('/api/users/'+admin.id,{ method:'PATCH', body:JSON.stringify(body) });
+        msgAdmin.textContent = 'Admin atualizado.'; msgAdmin.className = 'text-emerald-300 text-sm mt-2';
+        formAdmin.reset(); loadUsers();
+      }catch(err){ msgAdmin.textContent = err.message; msgAdmin.className='text-rose-300 text-sm mt-2'; }
+    });
+
+    // Editar/Excluir na tabela
+    document.getElementById('usersBody').addEventListener('click', async (e)=>{
+      if(e.target.dataset.del){
+        if(!confirm('Excluir este usuário?')) return;
+        try{ await api('/api/users/'+e.target.dataset.del, { method:'DELETE' }); loadUsers(); }
+        catch(err){ alert(err.message); }
+      }
+      if(e.target.dataset.edit){
+        const id = e.target.dataset.edit;
+        const username = prompt('Novo usuário (vazio = manter):');
+        const email    = prompt('Novo e-mail (vazio = manter):');
+        const password = prompt('Nova senha (vazio = manter):');
+        const role     = prompt('Nova role [user/admin] (vazio = manter):');
+        const body = {};
+        if(username) body.username = username;
+        if(email!==null && email!=='') body.email = email;
+        if(password) body.password = password;
+        if(role==='user' || role==='admin') body.role = role;
+        try{ await api('/api/users/'+id, { method:'PATCH', body:JSON.stringify(body) }); loadUsers(); }
+        catch(err){ alert(err.message); }
+      }
+    });
+
+    loadUsers();
+  </script>
+</body>
+</html>

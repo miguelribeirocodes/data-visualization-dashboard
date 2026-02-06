@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — Access Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen flex items-center justify-center bg-slate-900">
+
+  <main class="login-card glass rounded-2xl shadow-2xl p-6 w-full max-w-md">
+    <div class="text-center mb-6">
+      <div class="bg-gradient-to-br from-blue-500 to-cyan-400 rounded-xl px-4 py-3 text-white font-bold text-xl inline-block mb-3">AD</div>
+      <h1 class="text-2xl font-extrabold">Access Dashboard Login</h1>
+      <p class="text-sm text-white/70 mt-1">Enter your credentials</p>
+    </div>
+
+    <form id="loginForm" class="space-y-4">
+      <div>
+        <label class="block text-sm mb-1">Username</label>
+        <input id="username" type="text" class="w-full bg-slate-900/60 border border-white/20 rounded-xl px-3 py-3" autocomplete="username" required />
+      </div>
+      <div>
+        <label class="block text-sm mb-1">Password</label>
+        <input id="password" type="password" class="w-full bg-slate-900/60 border border-white/20 rounded-xl px-3 py-3" autocomplete="current-password" required />
+      </div>
+      <button class="w-full bg-emerald-600 hover:bg-emerald-500 rounded-xl py-3 font-semibold">Sign In</button>
+      <p id="msg" class="text-center text-sm text-red-300 mt-2 hidden"></p>
+    </form>
+
+    <div class="mt-4 text-center">
+      <a href="forgot.html" class="text-sky-300 hover:text-sky-200 text-sm underline">Forgot password?</a>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    (async ()=>{ if(await ClientAuth.me()) location.href='index.html'; })();
+
+    loginForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const res = await ClientAuth.login(username.value.trim(), password.value);
+      if(res.ok) location.href='index.html';
+      else { msg.textContent = res.error; msg.classList.remove('hidden'); }
+    });
+  </script>
+</body>
+</html>

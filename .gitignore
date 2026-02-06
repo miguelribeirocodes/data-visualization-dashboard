@@ -1,0 +1,62 @@
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Database
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+backend/data/
+Backups/
+backups/
+
+# Backups
+*.backup
+*.bak
+
+# Node modules
+node_modules/
+npm-debug.log*
+npm-debug.log
+package-lock.json
+yarn.lock
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+backend/logs/
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+
+# Old/Original client data (NEVER commit)
+acessos.csv
+ACESSO*.xlsx
+docs/old/
+docs/screenshots/
+docs/guides/
+
+# Client-specific files (NEVER commit)
+logo_nortetel.png
+logo_novonordisk.png
+Guia_Implementacao_FFEx_Servidor_Cliente.pdf
+Como configurar.txt
+
+# OS
+.DS_Store
+desktop.ini
+Thumbs.db
